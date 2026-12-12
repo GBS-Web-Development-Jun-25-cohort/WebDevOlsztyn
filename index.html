@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual guide to Olsztyn, Warmia and Masuria, with nearby places including Dobre Miasto and Lake Limajno.">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Home | Olsztyn, Warmia &amp; Mazury Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/map.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Olsztyn<small>Warmia &amp; Mazury guide</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="pages/attractions.html">Attractions</a>
+        <a href="pages/favourites.html">Favourites (<span id="count">0</span>)</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+    <section class="hero" aria-labelledby="home-title">
+      <img class="banners hero-image" src="media/images/NearBy/Olsztyn.jpg" alt="Aerial view of Olsztyn's old town and lakes">
+      <div class="hero-content">
+        <p class="eyebrow">A city guide to Warmia &amp; Mazury</p>
+        <h1 id="home-title">Old streets. Open water. Room to wander.</h1>
+        <p>Start in Olsztyn, then follow the map to Dobre Miasto, Lake Limajno and the towns of the region.</p>
+        <a class="button" href="pages/attractions.html">Explore the guide</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title">
+      <div class="section-heading">
+        <p class="section-label">Start here</p>
+        <h2 id="featured-title">Three ways to meet Olsztyn</h2>
+        <p>Bring together the city's medieval centre, lakeside paths and nearby Warmian towns.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img class="card-image" src="media/images/NearBy/Olsztyn_3.jpg" alt="Red-brick castle above green countryside">
+          <div class="card-body">
+            <p class="card-kicker">History</p>
+            <h2>Warmian Chapter Castle</h2>
+            <p>Begin with Olsztyn's Gothic castle, closely connected with the story of Nicolaus Copernicus.</p>
+            <div class="card-actions">
+              <a class="button button-secondary" href="pages/attractions.html#castle">Read more</a>
+              <button class="save" type="button" data-place="castle" aria-pressed="false" onclick="toggleFavourite('castle')">Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="media/images/NearBy/Olsztyn.jpg" alt="Aerial view across Olsztyn's historic centre">
+          <div class="card-body">
+            <p class="card-kicker">City centre</p>
+            <h2>Old Town</h2>
+            <p>Walk between the High Gate, the castle, the cathedral and the old market streets.</p>
+            <div class="card-actions">
+              <a class="button button-secondary" href="pages/attractions.html#old-town">Read more</a>
+              <button class="save" type="button" data-place="old-town" aria-pressed="false" onclick="toggleFavourite('old-town')">Save</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-image" src="media/images/NearBy/Olsztyn_4.jpg" alt="Marina and green shoreline beside a lake">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Lake Ukiel</h2>
+            <p>Trade the cobbled streets for a broad lakeside, walking paths and the city beach.</p>
+            <div class="card-actions">
+              <a class="button button-secondary" href="pages/attractions.html#ukiel">Read more</a>
+              <button class="save" type="button" data-place="ukiel" aria-pressed="false" onclick="toggleFavourite('ukiel')">Save</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section map-section" aria-labelledby="map-title">
+      <div class="section-heading">
+        <p class="section-label">Beyond the centre</p>
+        <h2 id="map-title">Find your next stop in Warmia &amp; Mazury</h2>
+        <p>Hover over a pin, or focus it with the keyboard, to preview a place. Select the pin to open its guide entry.</p>
+      </div>
+      <div class="map-frame">
+        <div class="nearby-map">
+          <img class="map" src="media/images/NearBy/Near_By_Map.jpg" alt="Map of Warmia and Masuria showing Olsztyn and nearby towns">
+
+          <div class="map-point map-point-Olsztyn">
+            <a class="map-pin" href="pages/attractions.html#old-town" aria-label="Open the Olsztyn guide"></a>
+            <div class="map-popup">
+              <h3>Olsztyn</h3>
+              <img class="slides" data-city="Olsztyn" src="media/images/NearBy/Olsztyn.jpg" alt="Views of Olsztyn">
+              <a href="pages/attractions.html#old-town">Explore Olsztyn</a>
+            </div>
+          </div>
+
+          <div class="map-point map-point-DobreMiasto">
+            <a class="map-pin" href="pages/attractions.html#dobre-miasto" aria-label="Open the Dobre Miasto guide"></a>
+            <div class="map-popup">
+              <h3>Dobre Miasto</h3>
+              <img class="slides" data-city="DobreMiasto" src="media/images/NearBy/Dobre Miasto.jpg" alt="Views of Dobre Miasto">
+              <a href="pages/attractions.html#dobre-miasto">Explore Dobre Miasto</a>
+            </div>
+          </div>
+
+          <div class="map-point map-point-LidzbarkWarminski">
+            <a class="map-pin" href="pages/attractions.html#lidzbark" aria-label="Open the Lidzbark Warmiński guide"></a>
+            <div class="map-popup">
+              <h3>Lidzbark Warmiński</h3>
+              <img class="slides" data-city="LidzbarkWarminski" src="media/images/NearBy/Lidzbark_Warminski.jpg" alt="The illuminated castle in Lidzbark Warmiński">
+              <a href="pages/attractions.html#lidzbark">Explore Lidzbark Warmiński</a>
+            </div>
+          </div>
+
+          <div class="map-point map-point-Mragowo">
+            <a class="map-pin" href="pages/attractions.html#mragowo" aria-label="Open the Mrągowo guide"></a>
+            <div class="map-popup">
+              <h3>Mrągowo</h3>
+              <img class="slides" data-city="Mragowo" src="media/images/NearBy/Mragowo.jpg" alt="Lakes and shoreline around Mrągowo">
+              <a href="pages/attractions.html#mragowo">Explore Mrągowo</a>
+            </div>
+          </div>
+
+          <div class="map-point map-point-Mikolajki">
+            <a class="map-pin" href="pages/attractions.html#mikolajki" aria-label="Open the Mikołajki guide"></a>
+            <div class="map-popup">
+              <h3>Mikołajki</h3>
+              <img class="slides" data-city="Mikolajki" src="media/images/NearBy/Mikolajki.jpg" alt="Marina and lakeshore in Mikołajki">
+              <a href="pages/attractions.html#mikolajki">Explore Mikołajki</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="section-label">Make a plan</p>
+        <h2>One city, several kinds of day out</h2>
+        <p>Browse the attractions, save the places you like, and build a small itinerary around the city and its surroundings.</p>
+      </div>
+      <a class="button" href="pages/attractions.html">See all places</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Olsztyn &amp; Warmia-Mazury · City and region guide</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="pages/attractions.html">Attractions</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+    </div>
+    <p class="footer-credit">Created by Pascal · A front-end city guide project.</p>
+  </footer>
+</body>
+</html>

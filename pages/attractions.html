@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse historic sights, outdoor places and nearby day trips around Olsztyn, Warmia and Masuria.">
+  <title>Attractions | Olsztyn, Warmia &amp; Mazury Guide</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Olsztyn<small>Warmia &amp; Mazury guide</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="attractions.html" aria-current="page">Attractions</a>
+        <a href="favourites.html">Favourites (<span id="count">0</span>)</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+    <p class="section-label">City sights and nearby escapes</p>
+    <h1>Choose your next stop</h1>
+    <p>Explore Olsztyn first, then widen the trip to lakes, castles and small towns across Warmia and Masuria.</p>
+
+    <div class="filter-panel">
+      <div class="filter-grid">
+        <div>
+          <label for="search">Search by name or keyword</label>
+          <input id="search" type="search" placeholder="Try lake, castle or Dobre Miasto" oninput="filterPlaces()">
+        </div>
+        <div>
+          <label for="category">Choose a category</label>
+          <select id="category" onchange="filterPlaces()">
+            <option>All</option>
+            <option>Landmark</option>
+            <option>Culture</option>
+            <option>Outdoors</option>
+            <option>Nearby</option>
+          </select>
+        </div>
+      </div>
+      <p class="results" id="results" role="status">Places found: 11</p>
+    </div>
+    <p class="status-message" id="no-results" hidden>No places match that search. Try another word or category.</p>
+
+    <section class="section" aria-labelledby="city-places-title">
+      <div class="section-heading">
+        <p class="section-label">In Olsztyn</p>
+        <h2 id="city-places-title">History beside the water</h2>
+      </div>
+      <div class="cards">
+        <article class="card attraction-card" id="castle" data-category="Landmark" data-keywords="castle copernicus museum gothic warmian chapter">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn_3.jpg" alt="A red-brick castle above green countryside">
+          <div class="card-body">
+            <p class="card-kicker">Landmark</p>
+            <h2><a href="attractions/castle.html">Warmian Chapter Castle</a></h2>
+            <p class="location">Old Town · Olsztyn</p>
+            <p>A Gothic castle connected with Nicolaus Copernicus and the history of Warmia.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'castle-details')" aria-controls="castle-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="castle" aria-pressed="false" onclick="toggleFavourite('castle')">Save</button>
+            </div>
+            <p class="details-text" id="castle-details" hidden>The castle houses the Museum of Warmia and Masuria. Copernicus served here as administrator of the Chapter's estates. <a href="https://olsztyn.eu/en/about-olsztyn/attractions/historic-buildings/castle.html">Official castle information</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="old-town" data-category="Culture" data-keywords="old town high gate market streets historic centre">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn.jpg" alt="Aerial view across Olsztyn's historic centre">
+          <div class="card-body">
+            <p class="card-kicker">Culture</p>
+            <h2>Old Town and High Gate</h2>
+            <p class="location">Historic centre · Olsztyn</p>
+            <p>Follow the old streets between the High Gate, market square and riverside paths.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'old-town-details')" aria-controls="old-town-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="old-town" aria-pressed="false" onclick="toggleFavourite('old-town')">Save</button>
+            </div>
+            <p class="details-text" id="old-town-details" hidden>The High Gate is one of the surviving parts of the former town fortifications. The Old Town is a compact starting point for a walking visit. <a href="https://visit.olsztyn.eu/en/place/1197/the-old-town">Official Old Town guide</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="cathedral" data-category="Landmark" data-keywords="st james cathedral church gothic tower">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn_2.jpg" alt="Gothic church tower rising above Olsztyn at dusk">
+          <div class="card-body">
+            <p class="card-kicker">Landmark</p>
+            <h2>St James's Cathedral</h2>
+            <p class="location">Old Town · Olsztyn</p>
+            <p>A tall Gothic landmark that has shaped the city's skyline for centuries.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'cathedral-details')" aria-controls="cathedral-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="cathedral" aria-pressed="false" onclick="toggleFavourite('cathedral')">Save</button>
+            </div>
+            <p class="details-text" id="cathedral-details" hidden>The church was built between the 14th and 15th centuries and stands within the Old Town area. <a href="https://visit.olsztyn.eu/en/place/1197/the-old-town">See the city's Old Town guide</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="planetarium" data-category="Culture" data-keywords="planetarium astronomy copernicus stars observatory">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn_1.jpg" alt="Olsztyn's historic centre illuminated at night">
+          <div class="card-body">
+            <p class="card-kicker">Culture</p>
+            <h2>Planetarium and astronomy</h2>
+            <p class="location">City centre · Olsztyn</p>
+            <p>Look up at the night sky through a city whose story is closely linked with Copernicus.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'planetarium-details')" aria-controls="planetarium-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="planetarium" aria-pressed="false" onclick="toggleFavourite('planetarium')">Save</button>
+            </div>
+            <p class="details-text" id="planetarium-details" hidden>The Olsztyn planetarium offers astronomy shows and activities for visitors. Check its programme before you go. <a href="https://visit.olsztyn.eu/en">Visit Olsztyn visitor portal</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="ukiel" data-category="Outdoors" data-keywords="lake ukiel krzywe beach swimming water sports marina">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn_4.jpg" alt="Lakeside marina and green shoreline in Olsztyn">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Lake Ukiel waterfront</h2>
+            <p class="location">North-west Olsztyn</p>
+            <p>Spend time by the city's largest lake, with a beach, marinas and waterside paths.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'ukiel-details')" aria-controls="ukiel-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="ukiel" aria-pressed="false" onclick="toggleFavourite('ukiel')">Save</button>
+            </div>
+            <p class="details-text" id="ukiel-details" hidden>The Ukiel recreation area is used throughout the year. Facilities and seasonal swimming arrangements can change, so check current details before travelling. <a href="https://visit.olsztyn.eu/en/article/246/olsztyn-s-water-attractions">Olsztyn's water attractions</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="city-forest" data-category="Outdoors" data-keywords="town forest lake dlugie walking cycling nature trail">
+          <img class="card-image" src="../media/images/NearBy/Olsztyn_5.jpg" alt="Green open landscape and rocky hills in the region">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Town Forest and Lake Długie</h2>
+            <p class="location">Green routes · Olsztyn</p>
+            <p>Choose an easy walk or cycle between the lake, woodland paths and the edge of town.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'forest-details')" aria-controls="forest-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="city-forest" aria-pressed="false" onclick="toggleFavourite('city-forest')">Save</button>
+            </div>
+            <p class="details-text" id="forest-details" hidden>Olsztyn's Town Forest has walking and cycling routes, while a path follows the shore of Lake Długie. <a href="https://visit.olsztyn.eu/en/place/2249/town-forest">Official Town Forest information</a>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="nearby-title">
+      <div class="section-heading">
+        <p class="section-label">Nearby journeys</p>
+        <h2 id="nearby-title">Warmia and Masuria beyond Olsztyn</h2>
+        <p>Historic towns and lake views make easy themes for a longer day out.</p>
+      </div>
+      <div class="cards">
+        <article class="card attraction-card" id="dobre-miasto" data-category="Nearby" data-keywords="dobre miasto basilica stork tower lynna river warmia">
+          <img class="card-image" src="../media/images/NearBy/Dobre Miasto.jpg" alt="Stork Tower beside the river in Dobre Miasto">
+          <div class="card-body">
+            <p class="card-kicker">Nearby</p>
+            <h2>Dobre Miasto</h2>
+            <p class="location">Warmia · North of Olsztyn</p>
+            <p>Pair the Gothic basilica and Stork Tower with a quieter walk by the River Łyna.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'dobre-details')" aria-controls="dobre-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="dobre-miasto" aria-pressed="false" onclick="toggleFavourite('dobre-miasto')">Save</button>
+            </div>
+            <p class="details-text" id="dobre-details" hidden>Dobre Miasto's attractions include its Gothic collegiate basilica, Stork Tower and restored old-town houses. <a href="attractions/basilica.html">Open the basilica detail page</a> · <a href="https://dobremiasto.com.pl/dla-turysty/atrakcje-turystyczne">Official visitor information</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="limajno" data-category="Outdoors" data-keywords="limajno lake pearl warmia swimming cycling outdoors">
+          <img class="card-image" src="../media/images/NearBy/Limajno.jpg" alt="Blue water and green shores of Lake Limajno">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Lake Limajno</h2>
+            <p class="location">Near Dobre Miasto · Warmia</p>
+            <p>A lakeside escape known locally as the Pearl of Warmia.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'limajno-details')" aria-controls="limajno-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="limajno" aria-pressed="false" onclick="toggleFavourite('limajno')">Save</button>
+            </div>
+            <p class="details-text" id="limajno-details" hidden>The lake has wooded shores and routes for walking and cycling nearby. Check local access and facilities before setting out. <a href="https://www.dziswolsztynie.pl/en/attractions/lake-limajno">Lake Limajno visitor information</a>.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="lidzbark" data-category="Landmark" data-keywords="lidzbark warminski castle warmia historic">
+          <img class="card-image" src="../media/images/NearBy/Lidzbark_Warminski.jpg" alt="Illuminated brick castle beside the water in Lidzbark Warmiński">
+          <div class="card-body">
+            <p class="card-kicker">Landmark</p>
+            <h2>Lidzbark Warmiński Castle</h2>
+            <p class="location">Warmia · Regional day trip</p>
+            <p>See another of the region's impressive brick castles and its waterside setting.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'lidzbark-details')" aria-controls="lidzbark-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="lidzbark" aria-pressed="false" onclick="toggleFavourite('lidzbark')">Save</button>
+            </div>
+            <p class="details-text" id="lidzbark-details" hidden>Use the regional map to place Lidzbark Warmiński between Olsztyn and the northern Warmian towns.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="mragowo" data-category="Outdoors" data-keywords="mragowo mrągowo lakes shoreline mazury">
+          <img class="card-image" src="../media/images/NearBy/Mragowo.jpg" alt="Lakes and shoreline around Mrągowo">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Mrągowo lakeside</h2>
+            <p class="location">Masuria · Regional day trip</p>
+            <p>Make room for open water, lake views and a slower walk along the shore.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'mragowo-details')" aria-controls="mragowo-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="mragowo" aria-pressed="false" onclick="toggleFavourite('mragowo')">Save</button>
+            </div>
+            <p class="details-text" id="mragowo-details" hidden>A good regional stop when the trip is about lake scenery and time outdoors.</p>
+          </div>
+        </article>
+
+        <article class="card attraction-card" id="mikolajki" data-category="Outdoors" data-keywords="mikolajki mikołajki marina lake mazury boats">
+          <img class="card-image" src="../media/images/NearBy/Mikolajki.jpg" alt="Marina and lakeshore in Mikołajki">
+          <div class="card-body">
+            <p class="card-kicker">Outdoors</p>
+            <h2>Mikołajki waterfront</h2>
+            <p class="location">Masuria · Regional day trip</p>
+            <p>Finish the regional route with a marina, boats and a broad lakeside view.</p>
+            <div class="card-actions">
+              <button type="button" onclick="showDetails(this, 'mikolajki-details')" aria-controls="mikolajki-details" aria-expanded="false">View details</button>
+              <button class="save" type="button" data-place="mikolajki" aria-pressed="false" onclick="toggleFavourite('mikolajki')">Save</button>
+            </div>
+            <p class="details-text" id="mikolajki-details" hidden>Use this stop for a different scale of lake scenery from the smaller lakes around Olsztyn.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Olsztyn &amp; Warmia-Mazury · City and region guide</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <p class="footer-credit">Created by Pascal · A front-end city guide project.</p>
+  </footer>
+</body>
+</html>

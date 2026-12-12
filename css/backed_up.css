@@ -1,0 +1,98 @@
+body {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 16px;
+  background: #faf9f5;
+  color: #26352d;
+  font: 17px/1.5 Arial, sans-serif;
+}
+.banner {
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin-top: 18px;
+}
+.logo {
+  width:25%;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  line-height: 1.15;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 12px; }
+h2 { font-size: 1.5rem; margin-top: 32px; }
+h3 { font-size: 1.25rem; margin-top: 24px; }
+a {color:#26352d; }
+a:hover {color: red; text-decoration: underline;}
+
+footer { border-top: 1px solid #c8cfc6; margin-top: 36px; padding: 18px 0; font-size:x-small; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-bottom: 1px solid #c8cfc6;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+nav a {
+  padding :5px 0;
+}
+nav a[aria-current="page"] { font-weight: bold; }
+.brand { text-decoration: none; font-size: 1.5rem; font-weight: bold; }
+.brand small { color: #943e26; font-size: 1rem; }
+
+button, .button {
+  display: inline-block;
+  padding: 9px 14px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 4px;
+  background: #315541;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: #203c2d; color: white; }
+label { display: block; margin-top: 12px; }
+input, select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  padding: 8px;
+  display: block;
+  font: inherit;
+}
+.cards { display: grid; gap: 18px; margin-top: 16px; }
+.card { background: white; border: 1px solid #ccd2c9; padding: 14px; }
+.card img { width: 100%; aspect-ratio: 1.7; object-fit: cover; display: block; }
+.card h2, .card h3 { font-size: 1.5rem; margin: 12px 0 4px; }
+.location { color: #79432e; margin: 4px 0; }
+
+input, select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  padding: 8px;
+  display: block;
+  font: inherit;
+}
+
+@media (min-width: 650px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .banner { aspect-ratio: 2.8; }
+}
+@media (min-width: 950px) {
+  .cards { grid-template-columns: 1fr 1fr 1fr; }
+}

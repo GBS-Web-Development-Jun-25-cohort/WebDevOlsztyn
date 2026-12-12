@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and remove your saved places around Olsztyn, Warmia and Masuria.">
+  <title>Favourites | Olsztyn, Warmia &amp; Mazury Guide</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Olsztyn<small>Warmia &amp; Mazury guide</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="favourites.html" aria-current="page">Favourites (<span id="count">0</span>)</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+    <p class="section-label">Your saved places</p>
+    <h1>Favourites</h1>
+    <p>Keep the places you want to visit in one list. Your choices are saved in this browser.</p>
+    <p id="empty">Your list is empty. <a href="attractions.html">Browse the attractions</a>.</p>
+    <ul class="saved-list">
+      <li class="saved-place" id="castle" hidden><a href="attractions.html#castle">Warmian Chapter Castle</a><button type="button" onclick="toggleFavourite('castle')">Remove</button></li>
+      <li class="saved-place" id="old-town" hidden><a href="attractions.html#old-town">Old Town and High Gate</a><button type="button" onclick="toggleFavourite('old-town')">Remove</button></li>
+      <li class="saved-place" id="cathedral" hidden><a href="attractions.html#cathedral">St James's Cathedral</a><button type="button" onclick="toggleFavourite('cathedral')">Remove</button></li>
+      <li class="saved-place" id="planetarium" hidden><a href="attractions.html#planetarium">Planetarium and astronomy</a><button type="button" onclick="toggleFavourite('planetarium')">Remove</button></li>
+      <li class="saved-place" id="ukiel" hidden><a href="attractions.html#ukiel">Lake Ukiel waterfront</a><button type="button" onclick="toggleFavourite('ukiel')">Remove</button></li>
+      <li class="saved-place" id="city-forest" hidden><a href="attractions.html#city-forest">Town Forest and Lake Długie</a><button type="button" onclick="toggleFavourite('city-forest')">Remove</button></li>
+      <li class="saved-place" id="dobre-miasto" hidden><a href="attractions.html#dobre-miasto">Dobre Miasto</a><button type="button" onclick="toggleFavourite('dobre-miasto')">Remove</button></li>
+      <li class="saved-place" id="limajno" hidden><a href="attractions.html#limajno">Lake Limajno</a><button type="button" onclick="toggleFavourite('limajno')">Remove</button></li>
+      <li class="saved-place" id="lidzbark" hidden><a href="attractions.html#lidzbark">Lidzbark Warmiński Castle</a><button type="button" onclick="toggleFavourite('lidzbark')">Remove</button></li>
+      <li class="saved-place" id="mragowo" hidden><a href="attractions.html#mragowo">Mrągowo lakeside</a><button type="button" onclick="toggleFavourite('mragowo')">Remove</button></li>
+      <li class="saved-place" id="mikolajki" hidden><a href="attractions.html#mikolajki">Mikołajki waterfront</a><button type="button" onclick="toggleFavourite('mikolajki')">Remove</button></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Olsztyn &amp; Warmia-Mazury · City and region guide</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <p class="footer-credit">Created by Pascal · A front-end city guide project.</p>
+  </footer>
+</body>
+</html>

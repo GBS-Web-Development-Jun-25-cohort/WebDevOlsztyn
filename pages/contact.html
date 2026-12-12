@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send a question or comment about the Olsztyn and Warmia-Masuria city guide demo.">
+  <title>Contact | Olsztyn, Warmia &amp; Mazury Guide</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span>Olsztyn<small>Warmia &amp; Mazury guide</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="favourites.html">Favourites (<span id="count">0</span>)</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main-content">
+    <p class="section-label">Get in touch</p>
+    <h1>Contact the guide</h1>
+    <p>Use the form to check your enquiry. This front-end project does not send or store messages.</p>
+    <form class="contact-form" onsubmit="return checkEnquiry()">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required>
+
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="message">Your enquiry (at least 10 characters)</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Check enquiry</button>
+      <p class="status-message" id="feedback" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Olsztyn &amp; Warmia-Mazury · City and region guide</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+    <p class="footer-credit">Created by Pascal · A front-end city guide project.</p>
+  </footer>
+</body>
+</html>
