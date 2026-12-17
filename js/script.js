@@ -1,23 +1,13 @@
 function filterPlaces() {
-  const searchInput = document.getElementById("search");
-  const categorySelect = document.getElementById("category");
-  const results = document.getElementById("results");
-
-  if (!searchInput || !categorySelect || !results) {
-    return;
-  }
-
-  const search = searchInput.value.trim().toLowerCase();
-  const category = categorySelect.value;
+  const search = document.getElementById("search").value.toLowerCase().trim();
+  const category = document.getElementById("category").value;
+  const cards = document.querySelectorAll(".attraction-card");
   let total = 0;
 
-  for (const card of document.querySelectorAll(".attraction-card")) {
-    const keywords = card.dataset.keywords || "";
-    const words = (card.textContent + " " + keywords).toLowerCase();
-    const matchesSearch = words.includes(search);
-    const matchesCategory = category === "All" || category === card.dataset.category;
+  for (const card of cards) {
+    const words = (card.textContent + " " + card.dataset.keywords).toLowerCase();
 
-    if (matchesSearch && matchesCategory) {
+    if (words.includes(search) && (category === "All" || category === card.dataset.category)) {
       card.hidden = false;
       total++;
     } else {
@@ -25,22 +15,22 @@ function filterPlaces() {
     }
   }
 
-  results.textContent = "Places found: " + total;
-  const noResults = document.getElementById("no-results");
-  if (noResults) {
-    noResults.hidden = total !== 0;
-  }
+  document.getElementById("results").textContent = "Places found: " + total;
+  document.getElementById("no-results").hidden = total > 0;
 }
 
 function showDetails(button, id) {
   const description = document.getElementById(id);
-  if (!description) {
-    return;
-  }
 
-  description.hidden = !description.hidden;
-  button.setAttribute("aria-expanded", String(!description.hidden));
-  button.textContent = description.hidden ? "View details" : "Hide details";
+  if (description.hidden) {
+    description.hidden = false;
+    button.textContent = "Hide details";
+    button.setAttribute("aria-expanded", "true");
+  } else {
+    description.hidden = true;
+    button.textContent = "View details";
+    button.setAttribute("aria-expanded", "false");
+  }
 }
 
 // Save and remove places in the browser.
@@ -61,15 +51,16 @@ function toggleFavourite(id) {
 }
 
 function showFavourites() {
-  const count = document.getElementById("count");
-  if (count) {
-    count.textContent = favourites.length;
-  }
+  document.getElementById("count").textContent = favourites.length;
 
   for (const button of document.querySelectorAll(".save")) {
-    const saved = favourites.includes(button.dataset.place);
-    button.setAttribute("aria-pressed", String(saved));
-    button.textContent = saved ? "Saved" : "Save";
+    if (favourites.includes(button.dataset.place)) {
+      button.textContent = "Saved";
+      button.setAttribute("aria-pressed", "true");
+    } else {
+      button.textContent = "Save";
+      button.setAttribute("aria-pressed", "false");
+    }
   }
 
   for (const item of document.querySelectorAll(".saved-place")) {
@@ -77,6 +68,7 @@ function showFavourites() {
   }
 
   const empty = document.getElementById("empty");
+
   if (empty) {
     empty.hidden = favourites.length > 0;
   }
@@ -111,13 +103,20 @@ const bannerImages = [
   "media/images/NearBy/Olsztyn_4.jpg"
 ];
 const banner = document.querySelector(".banners");
+let currentBanner = 0;
 
-if (banner && bannerImages.length > 1) {
-  let currentBanner = 0;
-  setInterval(function () {
-    currentBanner = (currentBanner + 1) % bannerImages.length;
-    banner.src = bannerImages[currentBanner];
-  }, 5000);
+function changeBanner() {
+  currentBanner++;
+
+  if (currentBanner === bannerImages.length) {
+    currentBanner = 0;
+  }
+
+  banner.src = bannerImages[currentBanner];
+}
+
+if (banner) {
+  setInterval(changeBanner, 5000);
 }
 
 // Photos rotate only for the map point that is being hovered or focused.
@@ -130,7 +129,6 @@ const slidesByCity = {
   ],
   DobreMiasto: [
     "media/images/NearBy/Dobre Miasto.jpg",
-    "media/images/NearBy/Dobre_Miasto_2.jpg",
     "media/images/NearBy/Dobre_Miasto_3.jpg",
     "media/images/NearBy/Dobre_Miasto_4.jpg",
     "media/images/NearBy/Dobre_Miasto_5.jpg",
@@ -165,45 +163,30 @@ function showNextCitySlides() {
     const city = image.dataset.city;
     const pictures = slidesByCity[city];
 
-    if (!pictures || pictures.length < 2) {
-      continue;
+    if (currentSlides[city] === undefined) {
+      currentSlides[city] = 0;
     }
 
-    const nextSlide = ((currentSlides[city] || 0) + 1) % pictures.length;
-    currentSlides[city] = nextSlide;
-    image.src = pictures[nextSlide];
+    currentSlides[city]++;
+
+    if (currentSlides[city] === pictures.length) {
+      currentSlides[city] = 0;
+    }
+
+    image.src = pictures[currentSlides[city]];
   }
 }
 
 if (document.querySelector(".nearby-map")) {
-  setInterval(showNextCitySlides, 5000);
+  setInterval(showNextCitySlides, 2500);
 }
 
-// Play the winter lorry clip at double speed, then continue with the next clip.
+// videos speed
+
 const winterVideo = document.getElementById("winter-video");
 const regionVideo = document.getElementById("region-video");
-const playNextButton = document.getElementById("play-next-video");
-const videoStatus = document.getElementById("video-status");
 
 if (winterVideo && regionVideo) {
-  winterVideo.defaultPlaybackRate = 2;
-  winterVideo.playbackRate = 2;
-  winterVideo.addEventListener("loadedmetadata", function () {
-    winterVideo.playbackRate = 2;
-    regionVideo.playbackRate = 1.75;
-  });
-
-  function playRegionVideo() {
-    regionVideo.currentTime = 0;
-    regionVideo.play().then(function () {
-      playNextButton.hidden = true;
-      videoStatus.textContent = "";
-    }).catch(function () {
-      playNextButton.hidden = false;
-      videoStatus.textContent = "Use the button to start the next video.";
-    });
-  }
-
-  winterVideo.addEventListener("ended", playRegionVideo);
-  playNextButton.addEventListener("click", playRegionVideo);
+  winterVideo.playbackRate = 1.5;
+  regionVideo.playbackRate = 1;
 }

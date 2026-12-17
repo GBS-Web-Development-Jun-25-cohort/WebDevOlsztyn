@@ -1,0 +1,231 @@
+/* General layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 16px;
+  background: #f6f3eb;
+  color: #243a31;
+  font: 17px/1.5 Arial, sans-serif;
+}
+
+img, video {
+  max-width: 100%;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+}
+
+a { color: #203e31; }
+a:hover { color: #a64f32; }
+
+[hidden] {
+  display: none !important;
+}
+
+/* Keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 20;
+  padding: 10px;
+  background: white;
+}
+
+.skip-link:focus { top: 16px; }
+
+/* Header and footer */
+.header-inner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.site-header { border-bottom: 1px solid #d8ded5; }
+.site-footer { border-top: 1px solid #d8ded5; margin-top: 36px; }
+.footer-credit { font-size: 14px; color: #5b6b62; }
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 50%;
+  background: #315b49;
+  color: white;
+}
+
+.brand small {
+  font-size: 14px;
+  color: #a64f32;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a[aria-current="page"] { font-weight: bold; }
+
+/* Main content and banner */
+.page { padding: 20px 0; }
+.section { margin-top: 36px; }
+
+.hero {
+  background: #203e31;
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-content { padding: 20px; }
+.hero h1 { margin: 8px 0; }
+
+.eyebrow, .card-kicker, .section-label {
+  color: #a64f32;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero .eyebrow { color: #f1c9a8; }
+
+/* Attraction cards and other content boxes */
+.cards, .video-grid, .resource-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card, .video-card, .filter-panel, .map-section, .contact-form {
+  padding: 14px;
+  background: #fffefa;
+  border: 1px solid #d8ded5;
+  border-radius: 8px;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card h2, .card h3 { margin: 12px 0 8px; }
+.location { font-size: 15px; color: #5b6b62; }
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.details-text {
+  padding: 10px;
+  background: #f6f3eb;
+}
+
+/* Buttons */
+button, .button {
+  display: inline-block;
+  padding: 10px 14px;
+  margin: 4px 0;
+  border: 1px solid #315b49;
+  border-radius: 5px;
+  background: #315b49;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, .button:hover {
+  background: #203e31;
+  color: white;
+}
+
+.button-secondary { background: white; color: #203e31; }
+.save[aria-pressed="true"] { background: #a64f32; }
+
+/* Search and contact form */
+.filter-panel { margin: 20px 0; }
+.contact-form { max-width: 650px; }
+
+label { display: block; margin: 12px 0 5px; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #aebbb1;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.results, .status-message { font-weight: bold; }
+
+/* Videos and lists */
+.video-card video { width: 100%; }
+
+.resource-list, .saved-list {
+  padding: 0;
+  list-style: none;
+}
+
+.resource-list a, .saved-list li {
+  display: block;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #d8ded5;
+  background: #fffefa;
+}
+
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Tablet and desktop layout */
+@media (min-width: 620px) {
+  .cards, .video-grid, .resource-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-image { aspect-ratio: 2.8; }
+
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 920px) {
+  .cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
