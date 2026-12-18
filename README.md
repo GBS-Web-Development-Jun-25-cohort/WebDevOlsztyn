@@ -1,3 +1,5 @@
+Click the link below or open index.html locally.
+
 https://pilacik333-coder.github.io/WebDevOlsztyn/         
 
 Olsztyn City Guide                                                              
