@@ -1,4 +1,6 @@
-Click the link below or open index.html locally.
+Click one of the links below or open index.html locally.
+
+https://gbs-web-development-jun-25-cohort.github.io/WebDevOlsztyn/
 
 https://pilacik333-coder.github.io/WebDevOlsztyn/         
 
